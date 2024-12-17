@@ -1,28 +1,44 @@
 # A- Identification du problème
 ****1. Problème Apache
 * Symptôme : 
+
+
 Lors du lancement du serveur www, une erreur indique qu'aucun Multi-Processing Module (MPM) n'est chargé dans la configuration Apache.
 * Outils utilisés:
+
+
     * apache2ctl configtest : permet de tester la syntaxe de configuration d'Apache.
     * apache2ctl -S : affiche les virtual hosts configurés.
+
+
 ****2. Problème Postfix
 * Symptômes :
+
+
 Le serveur mail ne fonctionne pas correctement sans une configuration adéquate dans resolv.conf et main.cf.
 * Outils utilisés :
+
+
 cat /etc/passwd : pour vérifier les utilisateurs.
+
+
 postfix start/restart : redémarrage du service.
 Tests d'envoi/réception de mails.
 
 
 # B- Collecte des symptômes
-Outil 1 : apache2ctl configtest
+* Outil 1 : 
+
+apache2ctl configtest
 
 Machine : Serveur Apache (www.woodytoys.lab)
 Paramètres : Aucun
 Output
 Déduction : La syntaxe du fichier apache2.conf est correcte.
 
-Outil 2 : apache2ctl -S
+* Outil 2 :
+
+ apache2ctl -S
 
 Machine : Serveur Apache (www.woodytoys.lab)
 Paramètres : Aucun
@@ -30,7 +46,9 @@ Output
 Déduction : Les virtual hosts n'ont pas été activés.
 
 
-Outil 3 : cat /etc/passwd
+* Outil 3 : 
+
+cat /etc/passwd
 
 Machine : Serveur mail
 Paramètres : Aucun
