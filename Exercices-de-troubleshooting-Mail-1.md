@@ -104,18 +104,38 @@ De plus, le serveur DNS n'était pas correctement défini dans /etc/resolv.conf.
           mkdir -p /var/www/html/www
           mkdir -p /var/www/html/blog
           nano /var/www/html/www/index.html
+          <!DOCTYPE html>
+          <html>
+               <head>
+                      <title>Page de Woodytoys</title>
+               </head>
+              <body>
+                      <h1>Bienvenue sur la page de Woodytoys</h1>
+              </body>
+          </html>
+
+
           nano /var/www/html/blog/index.html
+          !DOCTYPE html>
+          <html>
+             <head>
+                  <title>Page de Blog</title>
+             </head>
+             <body>
+                  <h1>Bienvenue sur la page de blog</h1>
+             </body>
+          </html>
 
 ### 3. Activation des sites
 * a2ensite www-woodytoys-lab
 * a2ensite blog-woodytoys-lab
 
 
-Ajout de la directive " ServerName [www.woodytoys.lab](http://www.woodytoys.lab/)" dans etc/apache2/apache2.conf
+### 4. Ajout de la directive " ServerName [www.woodytoys.lab](http://www.woodytoys.lab/)" dans etc/apache2/apache2.conf
 
-Ajouter : nameserver 192.168.0.2 dans /etc/resolv.conf
+### 5. Ajouter : nameserver 192.168.0.2 dans /etc/resolv.conf
 
-Définition de la bonne adresse correspondant au réseau
+### 6. Définition de la bonne adresse correspondant au réseau
 
           # Network from which we accept smtp connexions
           mynetworks = 192.168.0.0/24 127.0.0.0/8 [::1]/128
