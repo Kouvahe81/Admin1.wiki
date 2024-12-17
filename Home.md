@@ -1,8 +1,10 @@
 Cette page traite des exercices de troubleshooting Mail. Le but est de résoudre des erreurs de ou des configurations de différents serveurs en vue d'avoir une infrastructure fonctionnelle. 
-# Le 1er cas de figure: Les employés qui savent consulter leurs emails via mutt, mais n'arrivent pas à en envoyer. 
 
 
-# Le 2e cas de figure: Les employés se plaignent de ne pas savoir consulter leurs mails via mutt. 
+####  Le 1er cas de figure: Les employés qui savent consulter leurs emails via mutt, mais n'arrivent pas à en envoyer. 
+
+
+####  Le 2e cas de figure: Les employés se plaignent de ne pas savoir consulter leurs mails via mutt. 
 
 
 La résolution doit suivre le Template suivant:
