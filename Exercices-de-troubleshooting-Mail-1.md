@@ -11,11 +11,15 @@ Lors du lancement du serveur www, une erreur indique qu'aucun Multi-Processing M
 ### 2. Problème Postfix
 * Symptômes :
 
-Le serveur mail ne fonctionne pas correctement sans une configuration adéquate dans resolv.conf et main.cf.
+Le serveur mail ne fonctionne pas correctement sans une configuration adéquate dans resolv.conf 
 ![image](https://github.com/user-attachments/assets/69a2e1e5-c19b-425b-9965-7342a1490e70)
 
+et main.cf.
+![image](https://github.com/user-attachments/assets/6b3fd24e-ee7d-47bd-bb99-81137b42c3f1)
+
+
 * Outils utilisés :
-cat /etc/passwd : pour vérifier les utilisateurs
+cat /etc/passwd : pour vérifier si les utilisateurs existent
 
 postfix start/restart : redémarrage du service.
 
@@ -31,30 +35,23 @@ Tests d'envoi/réception de mails.
     Machine : Serveur Apache (www.woodytoys.lab)
 
 
-    Paramètres : Aucun
-
-
     Output Syntaxe Ok
 
 
     Déduction : La syntaxe du fichier apache2.conf est correcte.
 
 * Outil 2 :
-![image](https://github.com/user-attachments/assets/ed5966aa-c56a-432e-b180-a6225da298e7)
 
  apache2ctl -S
 
 Machine : Serveur Apache (www.woodytoys.lab)
 
 
-Paramètres : Aucun
-
-
 Output 
+![image](https://github.com/user-attachments/assets/ed5966aa-c56a-432e-b180-a6225da298e7)
 
 
-Déduction : Les virtual hosts n'ont pas été activés.
-
+Déduction : Les "virtual hosts" n'ont pas été activés et woodytoys.lab n'est pas défini dans apache2.conf  comme serveur de nom (Servername)
 
 * Outil 3 : 
 
@@ -63,25 +60,40 @@ cat /etc/passwd
 Machine : Serveur mail
 
 
-Paramètres : Aucun
-
-
 Output :
+![image](https://github.com/user-attachments/assets/295d0c15-56f8-408a-b3c4-8f42ca67a97d)
+
 
 
 # C- Description du problème 
-1. Apache :
+### 1. Apache :
 
 Le problème initial était lié au non-chargement du module MPM.
-Ensuite, les virtual hosts n'étaient pas activés. Cela empêchait l'accès aux sites web via www.woodytoys.lab et blog.woodytoys.lab.
-Postfix :
+Ensuite, le manque de la directive indiquant le serveur de nom dans le fichier de /etc/apache2/apache2.conf et les "virtual hosts" non activés. Cela empêchait l'accès aux sites web via www.woodytoys.lab et blog.woodytoys.lab.
 
-Une mauvaise configuration dans main.cf bloquait les connexions SMTP.
+
+### 2. Postfix 👍 
+
+Une mauvaise configuration dans main.cf en l'occurrence la définition de la mauvaise adresse   bloquait les connexions SMTP.
+      
+
+          # Network from which we accept smtp connexions
+          mynetworks = 182.168.0.0/24 127.0.0.0/8 [::1]/128
+
+
 De plus, le serveur DNS n'était pas correctement défini dans /etc/resolv.conf.
  
 
 # D- Proposition de solution 
+
+Ajouter : nameserver 192.168.0.2 dans /etc/resolv.conf
+
+
 Ajout de la directive " ServerName [www.woodytoys.lab](http://www.woodytoys.lab/)" dans etc/apache2/apache2.conf
+
+          # Network from which we accept smtp connexions
+          mynetworks = 192.168.0.0/24 127.0.0.0/8 [::1]/128
+
 
 
 
