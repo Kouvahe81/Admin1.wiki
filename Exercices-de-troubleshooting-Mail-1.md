@@ -72,9 +72,9 @@ Le problème initial était lié au non-chargement du module MPM.
 Ensuite, le manque de la directive indiquant le serveur de nom dans le fichier de /etc/apache2/apache2.conf et les "virtual hosts" non activés. Cela empêchait l'accès aux sites web via www.woodytoys.lab et blog.woodytoys.lab.
 
 
-### 2. Postfix 👍 
+### 2. Postfix
 
-Une mauvaise configuration dans main.cf en l'occurrence la définition de la mauvaise adresse   bloquait les connexions SMTP.
+Une mauvaise configuration dans main.cf en l'occurrence la définition de la mauvaise adresse  bloquait les connexions SMTP.
       
 
           # Network from which we accept smtp connexions
@@ -85,15 +85,40 @@ De plus, le serveur DNS n'était pas correctement défini dans /etc/resolv.conf.
  
 
 # D- Proposition de solution 
+### 1. Pour les modules:
 
-Ajouter : nameserver 192.168.0.2 dans /etc/resolv.conf
+          mkdir /etc/apache2/mods-enabled
+
+          a2enmod mpm_prefork
+          a2enmod authz_core
+          a2enmod dir
+
+### 2. Création des dossiers et fichiers index.html
+          # Creation des repertoires de logs
+          mkdir -p /var/log/apache2/www
+          mkdir -p /var/log/apache2/blog
+
+          mkdir /etc/apache2/sites-enabled
+
+          #Creation des reportoire html
+          mkdir -p /var/www/html/www
+          mkdir -p /var/www/html/blog
+          nano /var/www/html/www/index.html
+          nano /var/www/html/blog/index.html
+
+### 3. Activation des sites
+* a2ensite www-woodytoys-lab
+* a2ensite blog-woodytoys-lab
 
 
 Ajout de la directive " ServerName [www.woodytoys.lab](http://www.woodytoys.lab/)" dans etc/apache2/apache2.conf
 
+Ajouter : nameserver 192.168.0.2 dans /etc/resolv.conf
+
+Définition de la bonne adresse correspondant au réseau
+
           # Network from which we accept smtp connexions
           mynetworks = 192.168.0.0/24 127.0.0.0/8 [::1]/128
-
 
 
 
