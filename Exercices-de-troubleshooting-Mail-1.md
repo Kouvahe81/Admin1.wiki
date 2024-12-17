@@ -1,24 +1,14 @@
 # A- Identification du problème
-****1. Problème Apache
+### 1. Problème Apache
 * Symptôme : 
-
-
 Lors du lancement du serveur www, une erreur indique qu'aucun Multi-Processing Module (MPM) n'est chargé dans la configuration Apache.
 * Outils utilisés:
-
-
     * apache2ctl configtest : permet de tester la syntaxe de configuration d'Apache.
     * apache2ctl -S : affiche les virtual hosts configurés.
-
-
-****2. Problème Postfix
+### 2. Problème Postfix
 * Symptômes :
-
-
 Le serveur mail ne fonctionne pas correctement sans une configuration adéquate dans resolv.conf et main.cf.
 * Outils utilisés :
-
-
 cat /etc/passwd : pour vérifier les utilisateurs.
 
 
