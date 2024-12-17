@@ -1,4 +1,5 @@
-Travail réalisé par **KOUVAHE Serge**
+# Travail réalisé par **KOUVAHE Serge**
+
 Cette page traite des exercices de troubleshooting Mail. Le but est de résoudre des erreurs de ou des configurations de différents serveurs en vue d'avoir une infrastructure fonctionnelle. 
 
 
