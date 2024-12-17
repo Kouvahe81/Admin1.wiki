@@ -1,8 +1,7 @@
 # A- Identification du problème
 ### 1. Problème Apache
-* Symptôme :
+* Symptôme 
 
- 
 Lors du lancement du serveur www, une erreur indique qu'aucun Multi-Processing Module (MPM) n'est chargé dans la configuration Apache.
 * Outils utilisés:
     * apache2ctl configtest : permet de tester la syntaxe de configuration d'Apache.
