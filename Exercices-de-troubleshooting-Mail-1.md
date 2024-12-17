@@ -12,6 +12,8 @@ Lors du lancement du serveur www, une erreur indique qu'aucun Multi-Processing M
 * Symptômes :
 
 Le serveur mail ne fonctionne pas correctement sans une configuration adéquate dans resolv.conf et main.cf.
+![image](https://github.com/user-attachments/assets/69a2e1e5-c19b-425b-9965-7342a1490e70)
+
 * Outils utilisés :
 cat /etc/passwd : pour vérifier les utilisateurs
 
@@ -28,10 +30,11 @@ apache2ctl configtest
 
 Machine : Serveur Apache (www.woodytoys.lab)
 Paramètres : Aucun
-Output
+Output Syntaxe Ok
 Déduction : La syntaxe du fichier apache2.conf est correcte.
 
 * Outil 2 :
+![image](https://github.com/user-attachments/assets/ed5966aa-c56a-432e-b180-a6225da298e7)
 
  apache2ctl -S
 
@@ -64,10 +67,11 @@ De plus, le serveur DNS n'était pas correctement défini dans /etc/resolv.conf.
  
 
 # D- Proposition de solution 
+ServerName [www.woodytoys.lab](http://www.woodytoys.lab/)
 Que faire pour régler le problème? 
 Comment valider que le problème est effectivement résolu? Donnez les commandes à utiliser et prouver que le bug est résolu en montrant l'output obtenu. 
 
-Conclusion
+# F- Conclusion
 Après ces manipulations, les services Apache et Postfix fonctionnent correctement :
 
 Les sites web sont accessibles.
