@@ -1,5 +1,3 @@
-Cette page traite des exercices de troubleshooting Mail. Le but est de résoudre des erreurs de ou des configurations de différents serveurs en vue d'avoir une infra fonctionnelle. Le 1er cas consiste à régler le souci des employés qui savent consulter leurs emails via mutt, mais n'arrivent pas à en envoyer. 
-Les différentes démarches à suivre passeront par:
 # A- Identification du problème
 1. Problème Apache
 * Symptôme : 
