@@ -138,11 +138,13 @@ De plus, le serveur DNS n'était pas correctement défini dans /etc/resolv.conf.
 * a2ensite blog-woodytoys-lab
 
 
-### 4. Ajout de la directive " ServerName [www.woodytoys.lab](http://www.woodytoys.lab/)" dans etc/apache2/apache2.conf
+### 4. Ajout des directives 
+          
+          " ServerName [www.woodytoys.lab](http://www.woodytoys.lab/)" dans etc/apache2/apache2.conf
 
-### 5. Ajouter : nameserver 192.168.0.2 dans /etc/resolv.conf
+           Ajouter : nameserver 192.168.0.2 dans /etc/resolv.conf
 
-### 6. Définition de la bonne adresse correspondant au réseau
+### 5. Définition de la bonne adresse correspondant au réseau
 
           # Network from which we accept smtp connexions
           mynetworks = 192.168.0.0/24 127.0.0.0/8 [::1]/128
