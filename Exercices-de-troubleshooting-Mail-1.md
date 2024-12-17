@@ -55,9 +55,16 @@ Déduction : Les "virtual hosts" n'ont pas été activés et woodytoys.lab n'est
 
 * Outil 3 : 
 
-cat /etc/passwd
+         cat /etc/passwd
+               toto:x:1000:1000:,,,:/home/toto:/bin/bash
+               tutu:x:1001:1001:,,,:/home/tutu:/bin/bash
 
 Machine : Serveur mail
+
+
+Output :  Les utilisateurs toto et tutu existent bien au bon endroit 
+
+Processus de rédaction de mail
 
 
 Output :
