@@ -26,12 +26,18 @@ Tests d'envoi/réception de mails.
 # B- Collecte des symptômes
 * Outil 1 : 
 
-apache2ctl configtest
+    * apache2ctl configtest
 
-Machine : Serveur Apache (www.woodytoys.lab)
-Paramètres : Aucun
-Output Syntaxe Ok
-Déduction : La syntaxe du fichier apache2.conf est correcte.
+    Machine : Serveur Apache (www.woodytoys.lab)
+
+
+    Paramètres : Aucun
+
+
+    Output Syntaxe Ok
+
+
+    Déduction : La syntaxe du fichier apache2.conf est correcte.
 
 * Outil 2 :
 ![image](https://github.com/user-attachments/assets/ed5966aa-c56a-432e-b180-a6225da298e7)
@@ -39,8 +45,14 @@ Déduction : La syntaxe du fichier apache2.conf est correcte.
  apache2ctl -S
 
 Machine : Serveur Apache (www.woodytoys.lab)
+
+
 Paramètres : Aucun
+
+
 Output 
+
+
 Déduction : Les virtual hosts n'ont pas été activés.
 
 
@@ -49,10 +61,12 @@ Déduction : Les virtual hosts n'ont pas été activés.
 cat /etc/passwd
 
 Machine : Serveur mail
+
+
 Paramètres : Aucun
+
+
 Output :
-ruby
-Copier le code
 
 
 # C- Description du problème 
@@ -67,9 +81,9 @@ De plus, le serveur DNS n'était pas correctement défini dans /etc/resolv.conf.
  
 
 # D- Proposition de solution 
-ServerName [www.woodytoys.lab](http://www.woodytoys.lab/)
-Que faire pour régler le problème? 
-Comment valider que le problème est effectivement résolu? Donnez les commandes à utiliser et prouver que le bug est résolu en montrant l'output obtenu. 
+Ajout de la directive " ServerName [www.woodytoys.lab](http://www.woodytoys.lab/)" dans etc/apache2/apache2.conf
+
+
 
 # F- Conclusion
 Après ces manipulations, les services Apache et Postfix fonctionnent correctement :
